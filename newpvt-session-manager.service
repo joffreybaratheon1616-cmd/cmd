@@ -1,0 +1,24 @@
+[Unit]
+Description=NEWPVT Telegram Session Manager
+After=network-online.target mongod.service
+Wants=network-online.target
+Requires=mongod.service
+
+[Service]
+Type=simple
+User=newpvt
+Group=newpvt
+WorkingDirectory=/opt/newpvt-main
+EnvironmentFile=/opt/newpvt-main/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/newpvt-main/.venv/bin/python /opt/newpvt-main/main.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=45
+KillSignal=SIGINT
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
